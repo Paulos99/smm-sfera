@@ -131,10 +131,10 @@
     "semantic_hash": "fe90d7774d32972a4de7252945953df3"
   },
   "next-env.d.ts": {
-    "mtime": 1795945172.563637,
-    "seen": 1795945188.6244745,
-    "ast_hash": "2a74d3909800ca5467fa83b0ab4a4890",
-    "semantic_hash": "2a74d3909800ca5467fa83b0ab4a4890"
+    "mtime": 1795945206.8153787,
+    "seen": 1795945213.4496226,
+    "ast_hash": "d0f8375ae1199dc7acd3977fc33b78b8",
+    "semantic_hash": ""
   },
   "next.config.ts": {
     "mtime": 1795944712.004443,
@@ -165,5 +165,47 @@
     "seen": 1795945044.562195,
     "ast_hash": "b74a5f92312611eed2c29279d11fc3ed",
     "semantic_hash": "b74a5f92312611eed2c29279d11fc3ed"
+  },
+  "AGENTS.md": {
+    "mtime": 1795945031.404409,
+    "seen": 1795945213.4496288,
+    "ast_hash": "6dbf7cc695536cea2a238c58c8abd610",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795944711.9964447,
+    "seen": 1795945213.44963,
+    "ast_hash": "b2f6820b24b37b5e912d28732b7537c0",
+    "semantic_hash": ""
+  },
+  "docs/legal/CLIENT_DATA_REQUIRED.md": {
+    "mtime": 1795944712.004443,
+    "seen": 1795945213.449631,
+    "ast_hash": "9e09308d6488fa5eed25d29bcfbeea9c",
+    "semantic_hash": ""
+  },
+  "docs/legal/COMPLIANCE_REPORT.md": {
+    "mtime": 1795944712.004443,
+    "seen": 1795945213.4496317,
+    "ast_hash": "5b7d59b5505a379e82d60f3a66efbdba",
+    "semantic_hash": ""
+  },
+  "docs/legal/RKN_CHANGES.md": {
+    "mtime": 1795944712.004443,
+    "seen": 1795945213.4496324,
+    "ast_hash": "ce6ffbd0957d9a2cf3cf2456c7712d88",
+    "semantic_hash": ""
+  },
+  "docs/legal/personal-data-consent.md": {
+    "mtime": 1795944712.004443,
+    "seen": 1795945213.4496334,
+    "ast_hash": "cb2233232334fc2acd6f0b3d418935ab",
+    "semantic_hash": ""
+  },
+  "docs/legal/privacy-policy.md": {
+    "mtime": 1795944712.004443,
+    "seen": 1795945213.449634,
+    "ast_hash": "71ba02fc29a025ec4045c0425063d3d1",
+    "semantic_hash": ""
   }
 }
