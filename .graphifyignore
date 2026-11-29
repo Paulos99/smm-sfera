@@ -1,0 +1,24 @@
+# Служебное и тяжёлое. Код сайта (app, components, lib, data, scripts) индексируется.
+package-lock.json
+node_modules/
+.next/
+out/
+dist/
+graphify-out/
+.specify/
+.cursor/
+specs/
+public/
+app/fonts/
+*.woff2
+*.ttf
+*.glb
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ico
+*.gif
+.env
+.env.*
+public/config.js
