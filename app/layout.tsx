@@ -72,7 +72,7 @@ const jsonLd = {
     { '@type': 'AdministrativeArea', name: 'Ивановская область' },
     { '@type': 'Country', name: 'Russia' },
   ],
-  sameAs: ['https://vk.com/smm_sfera', 'https://t.me/+79612447997'],
+  sameAs: ['https://vk.com/smmsferaofficial', 'https://t.me/+79612447997'],
 };
 
 export default function RootLayout({

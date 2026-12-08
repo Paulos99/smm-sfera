@@ -306,7 +306,7 @@ export default function Home() {
             <p><small>Телефон штаба</small><a href="tel:+79612447997">+7 (961) 244-79-97</a></p>
             <p><small>Почта</small><a href="mailto:smmsfera37@yandex.ru">smmsfera37@yandex.ru</a></p>
             <p><small>Офис</small><span>Иваново, Шереметевский пр-т, 1</span></p>
-            <div className="contact-socials"><a className="social-vk" href="https://vk.com/smm_sfera" target="_blank" rel="noreferrer" aria-label="Написать в VK"><img src={asset('/assets/social-vk.webp')} alt="" loading="lazy" decoding="async" /></a><a className="social-telegram" href="https://t.me/+79612447997" target="_blank" rel="noreferrer" aria-label="Написать в Telegram"><img src={asset('/assets/social-telegram.webp')} alt="" loading="lazy" decoding="async" /></a></div>
+            <div className="contact-socials"><a className="social-vk" href="https://vk.com/smmsferaofficial" target="_blank" rel="noreferrer" aria-label="Написать в VK"><img src={asset('/assets/social-vk.webp')} alt="" loading="lazy" decoding="async" /></a><a className="social-telegram" href="https://t.me/+79612447997" target="_blank" rel="noreferrer" aria-label="Написать в Telegram"><img src={asset('/assets/social-telegram.webp')} alt="" loading="lazy" decoding="async" /></a></div>
           </div>
         </div>
       </section>
