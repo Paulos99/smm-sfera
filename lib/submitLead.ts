@@ -27,6 +27,7 @@ function formatLeadEmailFields(payload: {
     _subject: `СММ СФЕРА: заявка — ${payload.name}`,
     _template: 'table',
     _captcha: 'false',
+    _honey: '',
     Имя: payload.name,
     Телефон: payload.phone,
     Компания: payload.company || '—',
@@ -45,7 +46,10 @@ export async function submitLead(payload: {
   company?: string;
   username?: string;
   message?: string;
+  honey?: string;
 }): Promise<{ ok: boolean; error?: string }> {
+  // Honeypot filled → bot: pretend success, send nothing.
+  if (payload.honey && payload.honey.trim()) return { ok: true };
   const to = leadInbox();
   if (!to) {
     return { ok: false, error: 'Не удалось отправить заявку' };

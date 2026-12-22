@@ -1,6 +1,6 @@
 'use client';
 
-import { type CSSProperties, FormEvent, useEffect, useState } from 'react';
+import { type CSSProperties, FormEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import Link from 'next/link';
 import { Award, Bot, CalendarClock, ChartNoAxesColumnDecreasing, ChartNoAxesCombined, Clapperboard, GraduationCap, Handshake, Megaphone, Route, Share2, ShieldAlert, ShoppingCart, Smartphone, Sparkles, Target, TrendingUp, UsersRound, Video, type LucideIcon } from 'lucide-react';
@@ -47,7 +47,8 @@ function AgentCard({ agent }: { agent: Agent }) {
 }
 
 export default function Home() {
-  const [formStatus, setFormStatus] = useState<'idle' | 'ok' | 'error'>('idle');
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
+  const submittingRef = useRef(false);
   const [formMessage, setFormMessage] = useState('');
   const [consent, setConsent] = useState(false);
   const [selectedMission, setSelectedMission] = useState<number | null>(null);
@@ -120,6 +121,7 @@ export default function Home() {
 
   async function submitBrief(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submittingRef.current) return;
     const form = event.currentTarget;
     if (!consent) {
       setFormStatus('error');
@@ -132,16 +134,40 @@ export default function Home() {
     const company = String(data.get('company') || '').trim();
     const username = String(data.get('username') || '').trim();
     const message = String(data.get('message') || '').trim();
+    const honey = String(data.get('_honey') || '').trim();
     if (!name || !phone) {
       setFormStatus('error');
       setFormMessage('Заполните имя и телефон.');
       return;
     }
-    setFormStatus('idle');
+    const fingerprint = [name, phone, company, username, message].map((v) => v.toLowerCase().replace(/\s+/g, ' ')).join('|');
+    const DEDUP_KEY = 'smmsfera:lastLead';
+    let recentDuplicate = false;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(DEDUP_KEY) || 'null') as { fingerprint?: string; ts?: number } | null;
+      recentDuplicate = !!saved && saved.fingerprint === fingerprint && Date.now() - Number(saved.ts || 0) < 60_000;
+    } catch {}
+    if (recentDuplicate) {
+      setFormStatus('ok');
+      setFormMessage('Задание принято. Координатор выйдет на связь.');
+      form.reset();
+      setConsent(false);
+      return;
+    }
+    submittingRef.current = true;
+    setFormStatus('sending');
     setFormMessage('');
-    const result = await submitLead({ name, phone, company, username, message });
+    let result: { ok: boolean; error?: string };
+    try {
+      result = await submitLead({ name, phone, company, username, message, honey });
+    } finally {
+      submittingRef.current = false;
+    }
     const publicEmail = officialContactEmail();
     if (result.ok) {
+      try {
+        sessionStorage.setItem(DEDUP_KEY, JSON.stringify({ fingerprint, ts: Date.now() }));
+      } catch {}
       setFormStatus('ok');
       setFormMessage('Задание принято. Координатор выйдет на связь.');
       form.reset();
@@ -290,6 +316,7 @@ export default function Home() {
         <div className="contact-intro reveal"><div className="section-kicker"><span>06</span> Связь со штабом</div><h2>Передайте<br /><em className="shimmer-text contact-shimmer">задание</em></h2><p>Опишите задачу — координатор свяжется с вами, задаст несколько точных вопросов и предложит следующий шаг.</p><div className="secure"><i>✓</i><span>Заявка уходит координатору на почту<br /><small>Без согласия данные не отправляем · без рекламной рассылки</small></span></div></div>
         <div className="contact-panel reveal">
           <form className="brief-form" onSubmit={submitBrief}>
+              <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} defaultValue="" />
             <label><span>Ваше имя *</span><input name="name" required placeholder="Как к вам обращаться?" autoComplete="name" /></label>
             <label><span>Компания / бизнес / блог</span><input name="company" placeholder="Название или ссылка" /></label>
             <label><span>Телефон *</span><input name="phone" type="tel" required placeholder="+7 (___) ___-__-__" autoComplete="tel" /></label>
@@ -299,8 +326,8 @@ export default function Home() {
               <input type="checkbox" name="consent" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
               <span>Даю согласие на обработку персональных данных для ответа на заявку и оказания услуг. Рекламную рассылку не запрашиваю. Ознакомлен(а) с <Link href="/policies#privacy">Политикой</Link> и <Link href="/policies#consent">Согласием</Link>.</span>
             </label>
-            <div className="form-footer"><p>Кнопка активна только после отметки согласия.</p><button className="button button-primary" type="submit" disabled={!consent}>Передать в штаб <span>↗</span></button></div>
-            {formStatus !== 'idle' && <div className={formStatus === 'ok' ? 'form-success' : 'form-error'} role="status">{formMessage}</div>}
+            <div className="form-footer"><p>Кнопка активна только после отметки согласия.</p><button className="button button-primary" type="submit" disabled={!consent || formStatus === 'sending'} aria-busy={formStatus === 'sending'}>{formStatus === 'sending' ? 'Отправляем…' : <>Передать в штаб <span>↗</span></>}</button></div>
+            {formStatus !== 'idle' && formStatus !== 'sending' && <div className={formStatus === 'ok' ? 'form-success' : 'form-error'} role="status">{formMessage}</div>}
           </form>
           <div className="contact-details">
             <p><small>Телефон штаба</small><a href="tel:+79612447997">+7 (961) 244-79-97</a></p>
