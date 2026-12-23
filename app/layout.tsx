@@ -53,8 +53,8 @@ const jsonLd = {
   url: `${siteUrl}/`,
   image: `${siteUrl}/og.jpg`,
   logo: `${siteUrl}/assets/logo-red.webp`,
-  telephone: '+7 (961) 244-79-97',
-  email: 'smmsfera37@yandex.ru',
+  telephone: ['+7 (996) 026-35-09', '+7 (961) 244-79-97'],
+  email: 'smmsfera2026@mail.ru',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Шереметевский пр-т, 1',
@@ -99,7 +99,7 @@ export default function RootLayout({
             }}
           >
             СММ СФЕРА — SMM-агентство в Иваново.{' '}
-            <a href="tel:+79612447997">+7 (961) 244-79-97</a>
+            <a href="tel:+79960263509">+7 (996) 026-35-09</a><a href="tel:+79612447997">+7 (961) 244-79-97</a>
             {' · '}
             <a href={`${siteUrl}/policies/`}>Политики</a>
           </div>

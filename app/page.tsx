@@ -174,7 +174,7 @@ export default function Home() {
       return;
     }
     setFormStatus('error');
-    setFormMessage(result.error || `Не удалось отправить заявку. Напишите на ${publicEmail} или позвоните +7 (961) 244-79-97.`);
+    setFormMessage(result.error || `Не удалось отправить заявку. Напишите на ${publicEmail} или позвоните +7 (996) 026-35-09 или +7 (961) 244-79-97.`);
   }
 
   return (
@@ -329,8 +329,8 @@ export default function Home() {
             {formStatus !== 'idle' && formStatus !== 'sending' && <div className={formStatus === 'ok' ? 'form-success' : 'form-error'} role="status">{formMessage}</div>}
           </form>
           <div className="contact-details">
-            <p><small>Телефон штаба</small><a href="tel:+79612447997">+7 (961) 244-79-97</a></p>
-            <p><small>Почта</small><a href="mailto:smmsfera37@yandex.ru">smmsfera37@yandex.ru</a></p>
+            <p><small>Телефоны штаба</small><a href="tel:+79960263509">+7 (996) 026-35-09</a><br /><a href="tel:+79612447997">+7 (961) 244-79-97</a></p>
+            <p><small>Почта</small><a href="mailto:smmsfera2026@mail.ru">smmsfera2026@mail.ru</a></p>
             <p><small>Офис</small><span>Иваново, Шереметевский пр-т, 1</span></p>
             <div className="contact-socials"><a className="social-vk" href="https://vk.com/smmsferaofficial" target="_blank" rel="noreferrer" aria-label="Написать в VK"><img src={asset('/assets/social-vk.webp')} alt="" loading="lazy" decoding="async" /></a><a className="social-telegram" href="https://t.me/+79612447997" target="_blank" rel="noreferrer" aria-label="Написать в Telegram"><img src={asset('/assets/social-telegram.webp')} alt="" loading="lazy" decoding="async" /></a></div>
           </div>
@@ -354,7 +354,7 @@ export default function Home() {
         <div><span>Разделы</span><a href="#cases">Архив операций</a><a href="#services">Наш арсенал</a><a href="#operation">Протокол операции</a><a href="#why">Почему выбирают нас</a></div>
         <div><span>Агентство</span><a href="#team">Спецагенты</a><a href="#contact">Передать задание</a></div>
         <div><span>Документы</span><a href="/policies/#privacy" target="_blank" rel="noopener noreferrer">Политика обработки ПДн</a><a href="/policies/#consent" target="_blank" rel="noopener noreferrer">Согласие на обработку ПДн (Приложение № 1)</a><a href="/policies/#cookies" target="_blank" rel="noopener noreferrer">Политика использования файлов cookie</a><CookieSettingsButton /></div>
-        <div><span>Контакты</span><a href="tel:+79612447997">+7 (961) 244-79-97</a><a href="mailto:smmsfera37@yandex.ru">smmsfera37@yandex.ru</a><a href="https://yandex.ru/maps/?text=%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%2C%20%D0%A8%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D1%82%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%201" target="_blank" rel="noopener noreferrer">г. Иваново, Шереметевский пр-т, 1</a><a href="https://vk.com/smmsferaofficial" target="_blank" rel="noopener noreferrer">ВКонтакте</a><a href="https://t.me/+79612447997" target="_blank" rel="noopener noreferrer">Telegram</a></div>
+        <div><span>Контакты</span><a href="tel:+79960263509">+7 (996) 026-35-09</a><a href="tel:+79612447997">+7 (961) 244-79-97</a><a href="mailto:smmsfera2026@mail.ru">smmsfera2026@mail.ru</a><a href="https://yandex.ru/maps/?text=%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%2C%20%D0%A8%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D1%82%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%201" target="_blank" rel="noopener noreferrer">г. Иваново, Шереметевский пр-т, 1</a><a href="https://vk.com/smmsferaofficial" target="_blank" rel="noopener noreferrer">ВКонтакте</a><a href="https://t.me/+79612447997" target="_blank" rel="noopener noreferrer">Telegram</a></div>
         <p>© 2026 СММ СФЕРА<br />ИП Тонкова Алина Сергеевна<br />ИНН 370228988944 · ОГРНИП 326370000064096</p>
       </footer>
     </main>
