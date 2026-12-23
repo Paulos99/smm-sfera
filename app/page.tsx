@@ -2,7 +2,6 @@
 
 import { type CSSProperties, FormEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import Link from 'next/link';
 import { Award, Bot, CalendarClock, ChartNoAxesColumnDecreasing, ChartNoAxesCombined, Clapperboard, GraduationCap, Handshake, Megaphone, Route, Share2, ShieldAlert, ShoppingCart, Smartphone, Sparkles, Target, TrendingUp, UsersRound, Video, type LucideIcon } from 'lucide-react';
 import Lenis from 'lenis';
 import ArsenalLogoRain from '@/components/ArsenalLogoRain';
@@ -324,7 +323,7 @@ export default function Home() {
             <label className="wide"><span>Кратко о задаче</span><textarea name="message" rows={4} placeholder="Цель, сроки, вводные — всё, что уже известно" /></label>
             <label className="wide consent-check">
               <input type="checkbox" name="consent" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
-              <span>Даю согласие на обработку персональных данных для ответа на заявку и оказания услуг. Рекламную рассылку не запрашиваю. Ознакомлен(а) с <Link href="/policies#privacy">Политикой</Link> и <Link href="/policies#consent">Согласием</Link>.</span>
+              <span>Даю согласие на обработку персональных данных для ответа на заявку и оказания услуг. Рекламную рассылку не запрашиваю. Ознакомлен(а) с <a href="/policies/#privacy" target="_blank" rel="noopener noreferrer">Политикой</a> и <a href="/policies/#consent" target="_blank" rel="noopener noreferrer">Согласием</a>.</span>
             </label>
             <div className="form-footer"><p>Кнопка активна только после отметки согласия.</p><button className="button button-primary" type="submit" disabled={!consent || formStatus === 'sending'} aria-busy={formStatus === 'sending'}>{formStatus === 'sending' ? 'Отправляем…' : <>Передать в штаб <span>↗</span></>}</button></div>
             {formStatus !== 'idle' && formStatus !== 'sending' && <div className={formStatus === 'ok' ? 'form-success' : 'form-error'} role="status">{formMessage}</div>}
@@ -353,8 +352,10 @@ export default function Home() {
       <footer className="site-footer reveal">
         <a className="footer-brand" href="#top"><img src={asset('/assets/logo-red.webp')} alt="" loading="lazy" decoding="async" /><span>СММ СФЕРА</span></a>
         <div><span>Разделы</span><a href="#cases">Архив операций</a><a href="#services">Наш арсенал</a><a href="#operation">Протокол операции</a><a href="#why">Почему выбирают нас</a></div>
-        <div><span>Агентство</span><a href="#team">Спецагенты</a><a href="#contact">Передать задание</a><Link href="/policies">Политики</Link><CookieSettingsButton /><a href="tel:+79612447997">+7 (961) 244-79-97</a><a href="mailto:smmsfera37@yandex.ru">smmsfera37@yandex.ru</a></div>
-        <p>© 2026 СММ СФЕРА<br />ИП Соркина Радмила Вячеславовна<br />ИНН 450101448176 · ОГРНИП 310370204700173</p>
+        <div><span>Агентство</span><a href="#team">Спецагенты</a><a href="#contact">Передать задание</a></div>
+        <div><span>Документы</span><a href="/policies/#privacy" target="_blank" rel="noopener noreferrer">Политика обработки ПДн</a><a href="/policies/#consent" target="_blank" rel="noopener noreferrer">Согласие на обработку ПДн (Приложение № 1)</a><a href="/policies/#cookies" target="_blank" rel="noopener noreferrer">Политика использования файлов cookie</a><CookieSettingsButton /></div>
+        <div><span>Контакты</span><a href="tel:+79612447997">+7 (961) 244-79-97</a><a href="mailto:smmsfera37@yandex.ru">smmsfera37@yandex.ru</a><a href="https://yandex.ru/maps/?text=%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%2C%20%D0%A8%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D1%82%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%201" target="_blank" rel="noopener noreferrer">г. Иваново, Шереметевский пр-т, 1</a><a href="https://vk.com/smmsferaofficial" target="_blank" rel="noopener noreferrer">ВКонтакте</a><a href="https://t.me/+79612447997" target="_blank" rel="noopener noreferrer">Telegram</a></div>
+        <p>© 2026 СММ СФЕРА<br />ИП Тонкова Алина Сергеевна<br />ИНН 370228988944 · ОГРНИП 326370000064096</p>
       </footer>
     </main>
   );

@@ -3222,7 +3222,7 @@ h1,
   width:100%;
   box-sizing:border-box;
   min-height:280px;
-  grid-template-columns:minmax(250px,1.35fr) 1fr 1fr auto;
+  grid-template-columns:minmax(220px,1.2fr) 1fr 1.25fr 1.25fr auto;
   gap:clamp(26px,4vw,58px);
   padding-block:52px;
 }
