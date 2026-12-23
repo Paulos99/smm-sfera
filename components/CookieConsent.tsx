@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import {
   onCookieConsentChange,
   readCookieConsent,
@@ -36,8 +35,8 @@ export default function CookieConsent() {
       <p id="cookie-banner-title" className="cookie-banner-title">Файлы cookie</p>
       <p id="cookie-banner-text" className="cookie-banner-text">
         Мы используем cookie и Яндекс Метрику, чтобы понимать, как посетители пользуются сайтом.
-        Нажимая «Принять», вы соглашаетесь на обработку этих данных. Подробнее — в{' '}
-        <Link href="/policies#cookies">Политике конфиденциальности</Link>.
+        Нажимая «Принять», вы даёте согласие на обработку этих данных. Подробнее в{' '}
+        <a href="/policies/#privacy" target="_blank" rel="noopener noreferrer">Политике обработки персональных данных</a>.
       </p>
       <div className="cookie-banner-actions">
         <button type="button" className="cookie-banner-button is-primary" onClick={() => saveCookieConsent('accepted')}>

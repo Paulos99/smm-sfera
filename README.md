@@ -8,12 +8,12 @@ Archive: https://github.com/Paulos99/smm
 Same as Eslavia: FormSubmit → data/lead-mail.json (to).
 
 - Получатель заявок: поле `to` в data/lead-mail.json (не публичный контакт)
-- Публичная почта в подвале: smmsfera37@yandex.ru
+- Публичная почта в подвале: smmsfera2026@mail.ru
 
 Первое письмо FormSubmit нужно активировать во входящих получателя заявок.
 
 
 ## Contacts
 
-- Phone: +7 (961) 244-79-97
-- Email: smmsfera37@yandex.ru
+- Phones: +7 (996) 026-35-09, +7 (961) 244-79-97
+- Email: smmsfera2026@mail.ru
